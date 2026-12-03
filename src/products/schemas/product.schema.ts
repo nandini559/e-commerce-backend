@@ -1,3 +1,4 @@
+
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
 
@@ -9,20 +10,14 @@ export class Product {
     @Prop({ required: true, trim: true })
     name: string;
 
-    @Prop({ required: true })
-    price: number;
-
-    @Prop()
-    description: string;
-
-    @Prop()
+    @Prop({ required: true, trim: true })
     category: string;
 
-    @Prop()
-    imageUrl: string;
+    @Prop({ required: true, min: 0 })
+    price: number;
 
-    @Prop({ default: 0 })
-    stock: number;
+    @Prop({ required: true })
+    image: string;
 }
 
 export const ProductSchema = SchemaFactory.createForClass(Product);

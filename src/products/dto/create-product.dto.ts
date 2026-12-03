@@ -3,45 +3,32 @@ import {
     IsString,
     IsNotEmpty,
     IsNumber,
-    IsOptional,
     Min,
+    IsUrl,
 } from 'class-validator';
 
-import {
-    ApiProperty,
-    ApiPropertyOptional,
-} from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateProductDto {
 
-    @ApiProperty({ example: 'Wireless Headphones', description: 'Product name' })
+    @ApiProperty({ example: 'Classic Leather Tote' })
     @IsString()
     @IsNotEmpty()
     name: string;
 
-    @ApiProperty({ example: 1999, description: 'Product price' })
+    @ApiProperty({ example: 'Tote Bags' })
+    @IsString()
+    @IsNotEmpty()
+    category: string;
+
+    @ApiProperty({ example: 2499 })
     @IsNumber()
     @Min(0)
     price: number;
 
-    @ApiPropertyOptional({ example: 'Bluetooth wireless headphones' })
-    @IsOptional()
-    @IsString()
-    description?: string;
-
-    @ApiPropertyOptional({ example: 'Electronics' })
-    @IsOptional()
-    @IsString()
-    category?: string;
-
-    @ApiPropertyOptional({ example: 'https://example.com/image.jpg' })
-    @IsOptional()
-    @IsString()
-    imageUrl?: string;
-
-    @ApiPropertyOptional({ example: 20, description: 'Available stock' })
-    @IsOptional()
-    @IsNumber()
-    @Min(0)
-    stock?: number;
+    @ApiProperty({
+        example: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600',
+    })
+    @IsUrl()
+    image: string;
 }
